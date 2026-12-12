@@ -20,7 +20,7 @@ GOOGLE = 'https://www.google.com/maps/search/?api=1&query=Tidy+Beaver+Fencing+Re
 YELP = 'https://www.yelp.com/search?find_desc=Tidy+Beaver+Fencing&find_loc=Redmond%2C+WA'
 # One offer strip on the home page. Set 'end' to 'YYYY-MM-DD' and it hides itself after that day.
 # Set OFFER = None to remove it completely.
-OFFER = {'big': '15% off', 'text': 'New Year offer on a qualifying fence installation. Ask us to confirm availability.', 'end': None}
+OFFER = {'big': '15% off', 'label': 'New Year offer', 'text': 'Save 15% on a qualifying fence installation. Ask us to confirm that your project qualifies.', 'end': '2027-01-05', 'end_text': 'Offer ends January 5'}
 
 NAV = [('Services', 'services/'), ('Our work', 'work/'), ('Reviews', 'reviews/'),
        ('Financing', 'financing/'), ('Warranty', 'warranty/'), ('FAQ', 'faq/')]
@@ -242,7 +242,8 @@ def home():
     offer = ''
     if OFFER:
         end = f' data-end="{OFFER["end"]}"' if OFFER.get('end') else ''
-        offer = f'''<div class="offer"{end}><div class="wrap"><b>{OFFER['big']}</b><span>{OFFER['text']}</span><a href="estimate/">Ask about it</a></div></div>'''
+        endt = f'<em>{OFFER["end_text"]}</em>' if OFFER.get('end_text') else ''
+        offer = f'''<section class="offer"{end} aria-label="Current offer"><div class="wrap"><div class="pct"><b>{OFFER['big']}</b><small>{OFFER['label']}</small></div><div class="otx"><p>{OFFER['text']}</p>{endt}</div><a class="btn" href="estimate/">Ask about it {ICON_ARROW}</a></div></section>'''
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': NAME,
         'telephone': PHONE_TEL, 'email': EMAIL, 'url': 'https://tidybeaverfencing.com/',
@@ -271,10 +272,9 @@ def home():
   <li><b>Registered contractor</b><span>Washington license {LICENSE}.</span></li>
   <li><b>Call any time</b><span>Calls are accepted 24/7 at <span class="nw" style="display:inline">{PHONE}</span>.</span></li>
  </ul></div>
- {offer}
 </section>
-
-<section class="sec">
+{offer}
+<section class="sec dark build">
  <div class="wrap">
   <h2>What we build</h2>
   <p class="intro">Pick a material, or tell us the problem and we will point you to the right fix.</p>
@@ -284,7 +284,7 @@ def home():
 
 <section class="sec cream">
  <div class="wrap split">
-  <div class="frame"><img src="assets/img/installer.webp" width="600" height="800" alt="A Tidy Beaver installer marking a measurement on a fence post" loading="lazy"></div>
+  <figure class="fam"><img src="assets/img/installer.webp" width="600" height="800" alt="A Tidy Beaver installer marking a measurement on a fence post" loading="lazy"><figcaption><img src="assets/img/mascot.webp" width="249" height="300" alt="" loading="lazy"><span>Family-owned<small>Redmond and Woodinville, Washington</small></span></figcaption></figure>
   <div>
    <h2>From first call to finished fence</h2>
    <p class="intro">You see the plan before we dig, and the yard looks tidy when we leave.</p>
@@ -381,17 +381,51 @@ def service_page(s):
 def work():
     d = 1
     p = rel(d)
-    items = [('hero.webp', 600, 800, 'Cedar privacy fence along a driveway', 'Cedar privacy fence'),
-             ('materials.webp', 600, 800, 'Cedar privacy fence with a metal-framed gate and flower bed', 'Cedar fence with a metal-framed gate'),
-             ('team.webp', 1067, 800, 'The Tidy Beaver crew with their wrapped van and car', 'The crew and their wrapped vehicles'),
-             ('wood.webp', 800, 600, 'Cedar fence with posts beside a yard', 'Cedar fence with capped posts'),
-             ('chain.webp', 600, 800, 'Black chain link fence beside a gravel path', 'Black chain link fence'),
-             ('installer.webp', 600, 800, 'Installer measuring a fence post', 'Measuring twice before we build')]
-    figs = ''.join(f'<figure><img src="{p}assets/img/{f}" width="{w}" height="{hh}" alt="{h(a)}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, w, hh, a, c in items)
-    out = head(f'Our work | {NAME}', 'Photos of fences built by Tidy Beaver Fencing in the Seattle area.', d)
+    def fig(f, w, hh, alt, cap):
+        return f'<figure><img src="{p}assets/img/{f}" width="{w}" height="{hh}" alt="{h(alt)}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+    L, P = (1144, 860), (644, 860)
+    wood = [
+        ('work-01.webp', L, 'Cedar privacy fence between black posts beside a yellow shrub', 'Cedar privacy fence with black posts'),
+        ('work-02.webp', L, 'Cedar privacy fence and walk gate beside a small arbor and a dark house', 'Cedar fence and walk gate by an arbor'),
+        ('work-03.webp', L, 'Cedar fence following a garden boundary beneath tall trees', 'Cedar fence along a wooded yard'),
+        ('work-04.webp', L, 'Cedar privacy fence with stained posts along a side yard and gravel path', 'Stained posts along a side yard'),
+        ('work-05.webp', L, 'Cedar privacy fence with capped posts beneath mature trees', 'Cedar fence under mature trees'),
+        ('work-06.webp', P, 'Long cedar fence running along a roadside bank', 'A long cedar fence along a roadside bank'),
+        ('hero.webp', (600, 800), 'Cedar privacy fence along a driveway', 'Cedar privacy fence along a driveway'),
+        ('materials.webp', (600, 800), 'Cedar privacy fence with a metal-framed gate and a flower bed', 'Cedar fence with a metal-framed gate'),
+        ('wood.webp', (800, 600), 'Cedar fence with capped posts beside a yard', 'Cedar fence with capped posts'),
+    ]
+    chain = [
+        ('work-07.webp', L, 'Black chain link fence turning a corner beneath tall trees', 'Black chain link turning a corner'),
+        ('work-08.webp', L, 'Black chain link fence and a walk gate beside a brick patio', 'Chain link and a walk gate by a patio'),
+        ('work-09.webp', P, 'Black chain link fence along a long boundary across a dry lawn', 'Black chain link along a long boundary'),
+        ('work-10.webp', L, 'Black chain link fence with gate openings across a lawn beside a house', 'Chain link with gates across a lawn'),
+        ('work-11.webp', P, 'Black chain link fence following a long garden boundary beside grass', 'Chain link along a garden boundary'),
+        ('work-12.webp', P, 'Black chain link fence beside a green yard and a narrow garden path', 'Chain link beside a green yard'),
+        ('work-13.webp', P, 'Black chain link fence on uneven ground beside woodland undergrowth', 'Chain link across uneven ground'),
+        ('work-14.webp', L, 'Black chain link fence above a stone wall beside steps toward the water', 'Chain link above a stone wall by the water'),
+        ('work-15.webp', L, 'Black chain link fence with privacy slats beside a tree-lined side yard', 'Chain link with privacy slats'),
+        ('chain.webp', (600, 800), 'Black chain link fence beside a gravel path', 'Black chain link beside a gravel path'),
+    ]
+    other = [
+        ('vinyl.webp', (800, 600), 'Light gray vinyl privacy fence with a lattice top', 'Vinyl privacy fence with a lattice top (style example)'),
+        ('metal.webp', (1024, 683), 'Black ornamental metal fence along a lawn', 'Ornamental metal fence (style example)'),
+    ]
+    crew = [
+        ('team.webp', (1067, 800), 'The Tidy Beaver crew with their wrapped van and car', 'The crew and their wrapped vehicles'),
+        ('installer.webp', (600, 800), 'Installer measuring a fence post', 'Measuring a post before we build'),
+    ]
+    def grp(id_, title, intro, items):
+        figs = ''.join(fig(f, wh[0], wh[1], a, c) for f, wh, a, c in items)
+        return f'<section class="sec{" cream" if id_ in ("chain","crew") else ""} work-grp" id="{id_}"><div class="wrap"><h2>{title}</h2><p class="intro">{intro}</p><div class="gal">{figs}</div></div></section>'
+    out = head(f'Our work | {NAME}', 'Photos of wood, chain link, vinyl and metal fences built by Tidy Beaver Fencing in the Seattle area.', d)
     out += header(d, 'work/')
-    out += page_head(d, 'Our work', 'A look at fences and the crew behind them.', [('Our work', 'work/')])
-    out += f'<section class="sec"><div class="wrap"><div class="gal">{figs}</div></div></section>'
+    out += page_head(d, 'Our work', 'Every fence photo in one place: cedar, chain link and more, plus the crew behind them.', [('Our work', 'work/')])
+    out += '<nav class="jump" aria-label="Photo groups"><div class="wrap"><a href="#wood">Wood fences</a><a href="#chain">Chain link</a><a href="#styles">Vinyl and metal</a><a href="#crew">The crew</a></div></nav>'
+    out += grp('wood', 'Wood fences', 'Cedar privacy fences, gates and capped posts.', wood)
+    out += grp('chain', 'Chain link fences', 'Black chain link around yards, gardens and slopes.', chain)
+    out += grp('styles', 'Vinyl and metal styles', 'Two more materials we install. These show the style, not a specific customer job.', other)
+    out += grp('crew', 'The crew', 'The people who build your fence.', crew)
     out += cta_block(d, 'Want one like these?', 'Tell us about your yard. The site visit and estimate are free.')
     out += footer(d)
     write('work/index.html', out)
