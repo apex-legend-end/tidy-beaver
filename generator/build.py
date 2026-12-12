@@ -542,9 +542,15 @@ def privacy():
     write('privacy/index.html', out)
 
 def main():
-    if os.path.isdir(SITE):
-        shutil.rmtree(SITE)
-    os.makedirs(SITE)
+    # only remove what this script writes, so it is safe to point SITE at a repo root
+    os.makedirs(SITE, exist_ok=True)
+    for item in ('assets', 'services', 'work', 'reviews', 'financing', 'warranty', 'faq', 'estimate',
+                 'privacy', 'index.html', 'robots.txt', '.nojekyll'):
+        fp = os.path.join(SITE, item)
+        if os.path.isdir(fp):
+            shutil.rmtree(fp)
+        elif os.path.exists(fp):
+            os.remove(fp)
     shutil.copytree(os.path.join(SRC, 'img'), os.path.join(SITE, 'assets', 'img'),
                     ignore=shutil.ignore_patterns('*.png', 'matte*'))
     for n in ('favicon.png', 'apple-touch-icon.png'):
