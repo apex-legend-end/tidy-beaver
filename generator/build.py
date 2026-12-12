@@ -237,8 +237,6 @@ BOW = '<svg class="bow" viewBox="0 0 150 84" aria-hidden="true"><path d="M75 44C
 def home():
     d = 0
     vid = ''
-    if os.path.exists(os.path.join(SRC, 'video', 'hero.mp4')):
-        vid = ('<video class="hv" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1" data-webm="assets/video/hero.webm" data-mp4="assets/video/hero.mp4"></video>')
     tiles = ''
     for s in SERVICES:
         if s['img']:

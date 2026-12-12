@@ -19,16 +19,6 @@
     window.addEventListener('resize',function(){if(window.innerWidth>=960&&dr.classList.contains('open'))setMenu(false,false)});
   }
 
-  /* hero video: wide screens only (phones get the drawn forest); still for reduced motion */
-  (function(){
-    var v=$('.hv');if(!v||!window.matchMedia)return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(min-width: 821px)').matches)return;
-    var w=document.createElement('source');w.src=v.getAttribute('data-webm');w.type='video/webm';
-    var m=document.createElement('source');m.src=v.getAttribute('data-mp4');m.type='video/mp4';
-    v.appendChild(w);v.appendChild(m);v.load();
-    var p=v.play();if(p&&p.catch)p.catch(function(){});
-  })();
-
   /* hero: sun leans a little with the mouse (desktop only; no tilt, no touch) */
   (function(){
     var sf=$('.hero .sunfx');if(!sf)return;
