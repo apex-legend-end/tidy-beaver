@@ -217,7 +217,8 @@ def page_head(depth, title_h1, lede, crumbs):
 
 def cta_block(depth, title='Ready for a straight fence?', text='Tell us what you have in mind. The site visit and estimate are free.'):
     p = rel(depth)
-    return f'''<section class="sec dark cta">
+    return f'''<div class="forest" aria-hidden="true"><i class="sun"></i><i class="pl l1"></i><i class="pl l2"></i><i class="pl l3"></i></div>
+<section class="sec dark cta">
  <div class="wrap">
   <img src="{p}assets/img/mascot.webp" width="249" height="300" alt="The Tidy Beaver mascot carrying a board" loading="lazy">
   <div>
