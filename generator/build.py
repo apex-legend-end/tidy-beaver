@@ -217,7 +217,7 @@ def page_head(depth, title_h1, lede, crumbs):
 
 def cta_block(depth, title='Ready for a straight fence?', text='Tell us what you have in mind. The site visit and estimate are free.'):
     p = rel(depth)
-    return f'''<div class="forest" aria-hidden="true"><div class="sunfx"><i class="glow"></i><i class="core"></i><i class="rays r1"></i><i class="rays r2"></i></div><i class="pl l1"></i><i class="pl l2"></i><i class="pl l3"></i></div>
+    return f'''<div class="forest" aria-hidden="true"><div class="sunfx"><i class="glow"></i><i class="core"></i><i class="rays r1"></i><i class="rays r2"></i></div><i class="pl l1"></i><i class="pl l2"></i><i class="pl l3"></i><i class="pl l4"></i><i class="pl l5"></i></div>
 <section class="sec dark cta">
  <div class="wrap">
   <img src="{p}assets/img/mascot.webp" width="249" height="300" alt="The Tidy Beaver mascot carrying a board" loading="lazy">
@@ -238,8 +238,7 @@ def home():
     d = 0
     vid = ''
     if os.path.exists(os.path.join(SRC, 'video', 'hero.mp4')):
-        vid = ('<video class="hv" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">'
-               '<source src="assets/video/hero.webm" type="video/webm"><source src="assets/video/hero.mp4" type="video/mp4"></video>')
+        vid = ('<video class="hv" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1" data-webm="assets/video/hero.webm" data-mp4="assets/video/hero.mp4"></video>')
     tiles = ''
     for s in SERVICES:
         if s['img']:
@@ -269,6 +268,7 @@ def home():
     out += header(d)
     out += f'''<section class="hero dark">
  {vid}
+ <div class="hscene" aria-hidden="true"><i class="pl l1"></i><i class="pl l2"></i><i class="haze"></i><i class="pl l3"></i><i class="pl l4"></i><i class="pl l5"></i></div>
  <div class="sunfx" aria-hidden="true"><i class="glow"></i><i class="core"></i><i class="rays r1"></i><i class="rays r2"></i><i class="fl" style="--t:14;--z:46px;--a:0.16"></i><i class="fl ring" style="--t:26;--z:120px;--a:0.09"></i><i class="fl" style="--t:38;--z:64px;--a:0.14"></i><i class="fl ring" style="--t:56;--z:150px;--a:0.07"></i></div>
  <div class="mistfx" aria-hidden="true"><i class="mist m1"></i></div>
  <div class="motefx" aria-hidden="true"><i class="mote" style="--x:62.3%;--y:22.8%;--s:6.4px;--d:23.9s;--dl:-3.0s"></i><i class="mote" style="--x:37.1%;--y:39.1%;--s:8.7px;--d:15.7s;--dl:-16.4s"></i><i class="mote" style="--x:39.0%;--y:59.6%;--s:5.2px;--d:25.5s;--dl:-4.5s"></i><i class="mote" style="--x:63.4%;--y:35.5%;--s:10.0px;--d:16.2s;--dl:-8.4s"></i><i class="mote" style="--x:6.8%;--y:54.5%;--s:8.2px;--d:16.5s;--dl:-5.0s"></i><i class="mote" style="--x:6.3%;--y:14.0%;--s:8.4px;--d:19.3s;--dl:-18.3s"></i><i class="mote" style="--x:6.0%;--y:58.8%;--s:10.9px;--d:22.9s;--dl:-19.3s"></i><i class="mote" style="--x:66.3%;--y:6.6%;--s:7.8px;--d:15.0s;--dl:-20.3s"></i><i class="mote" style="--x:42.0%;--y:7.5%;--s:7.7px;--d:23.3s;--dl:-14.4s"></i><i class="mote" style="--x:9.5%;--y:65.6%;--s:5.3px;--d:24.1s;--dl:-25.3s"></i><i class="mote" style="--x:58.6%;--y:66.2%;--s:8.2px;--d:16.6s;--dl:-12.3s"></i><i class="mote" style="--x:57.6%;--y:53.8%;--s:7.3px;--d:25.4s;--dl:-0.9s"></i><i class="mote" style="--x:38.7%;--y:2.8%;--s:7.1px;--d:25.9s;--dl:-3.1s"></i><i class="mote" style="--x:76.9%;--y:63.4%;--s:9.1px;--d:14.7s;--dl:-12.3s"></i><i class="mote" style="--x:54.0%;--y:6.7%;--s:6.8px;--d:15.1s;--dl:-21.9s"></i><i class="mote" style="--x:71.4%;--y:64.7%;--s:9.5px;--d:20.9s;--dl:-1.6s"></i><i class="mote" style="--x:37.6%;--y:53.2%;--s:9.5px;--d:14.3s;--dl:-0.2s"></i><i class="mote" style="--x:6.9%;--y:64.7%;--s:5.7px;--d:18.7s;--dl:-12.4s"></i><i class="mote" style="--x:68.9%;--y:9.5%;--s:6.6px;--d:23.3s;--dl:-2.2s"></i><i class="mote" style="--x:12.8%;--y:1.8%;--s:10.7px;--d:16.8s;--dl:-13.0s"></i><i class="mote" style="--x:29.6%;--y:68.7%;--s:9.3px;--d:21.2s;--dl:-12.7s"></i><i class="mote" style="--x:20.9%;--y:58.7%;--s:5.6px;--d:21.5s;--dl:-7.7s"></i></div>
