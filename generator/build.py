@@ -229,6 +229,9 @@ def cta_block(depth, title='Ready for a straight fence?', text='Tell us what you
 </section>
 '''
 
+HOLLY = '<svg class="holly" viewBox="0 0 90 70" aria-hidden="true"><path d="M6 44C14 22 34 14 54 22 40 26 28 36 6 44Z" fill="#1f5a3e"/><path d="M14 58C20 36 42 26 62 36 46 38 34 50 14 58Z" fill="#2a7050"/><path d="M40 12C54 4 72 10 80 24 64 18 52 20 40 12Z" fill="#1f5a3e"/><circle cx="52" cy="30" r="7" fill="#c62f24"/><circle cx="40" cy="40" r="6" fill="#a8231a"/><circle cx="62" cy="40" r="6" fill="#c62f24"/><circle cx="50" cy="28" r="2" fill="#fff" fill-opacity=".5"/></svg>'
+BOW = '<svg class="bow" viewBox="0 0 150 84" aria-hidden="true"><path d="M75 44C52 10 14 6 10 28 8 48 44 54 75 44Z" fill="#e8bf5c" stroke="#a8791f" stroke-width="3"/><path d="M75 44C98 10 136 6 140 28 142 48 106 54 75 44Z" fill="#e8bf5c" stroke="#a8791f" stroke-width="3"/><path d="M75 44C60 52 40 70 30 80L52 80 75 52Z" fill="#d9a441" stroke="#a8791f" stroke-width="3"/><path d="M75 44C90 52 110 70 120 80L98 80 75 52Z" fill="#d9a441" stroke="#a8791f" stroke-width="3"/><path d="M30 26C42 22 56 30 66 40M120 26C108 22 94 30 84 40" stroke="#a8791f" stroke-width="2.5" fill="none"/><rect x="62" y="30" width="26" height="24" rx="7" fill="#f2cf74" stroke="#a8791f" stroke-width="3"/></svg>'
+
 # ---------- pages ----------
 def home():
     d = 0
@@ -244,11 +247,11 @@ def home():
         num = OFFER['big'].split()[0]
         end = f' data-end="{OFFER["end"]}"' if OFFER.get('end') else ''
         endt = f'<p class="ends"><strong>{OFFER["end_text"]}</strong><span data-left></span></p>' if OFFER.get('end_text') else ''
-        mid = f'''<article class="deal d-off"{end}><p class="ribbon">{OFFER['label']}</p><div class="big"><b>{num}</b><span>off</span></div><p class="body">{OFFER['text']}</p>{endt}<a class="btn gold" href="estimate/">Get {num} off {ICON_ARROW}</a></article>'''
+        mid = f'''<article class="deal d-off"{end}>{BOW}<div class="tag"><p class="ribbon">{OFFER['label']}</p><div class="big"><b>{num}</b><span>off</span></div><p class="body">{OFFER['text']}</p>{endt}<p class="sign">With love, Tidy Beaver</p></div><a class="btn cream" href="estimate/">Get {num} off {ICON_ARROW}</a></article>'''
     offer = f'''<section class="deals" aria-label="Estimate, offer and financing"><div class="wrap grid{'' if OFFER else ' no-offer'}">
-<article class="deal d-est"><span class="stamp">5 quick<br>steps</span><p class="kick">Plan your project online</p><h3>Free fence estimate</h3><ul class="trio"><li>Need</li><li>Material</li><li>Length</li></ul><p class="body">Answer a few quick questions and we will follow up with your free estimate.</p><a class="btn" href="estimate/">Start my estimate {ICON_ARROW}</a></article>
+<article class="deal d-est">{HOLLY}<span class="stamp">5 quick<br>steps</span><p class="kick">Plan your project online</p><h3>Free fence estimate</h3><ul class="trio"><li>Need</li><li>Material</li><li>Length</li></ul><p class="body">Answer a few quick questions and we will follow up with your free estimate.</p><a class="btn" href="estimate/">Start my estimate {ICON_ARROW}</a></article>
 {mid}
-<article class="deal d-fin"><span class="stamp">0%<br>APR</span><p class="kick">Upgrade today with</p><h3>Flexible financing</h3><p class="via">Financing through Wisetack</p><ul class="checks"><li>12 months of financing</li><li>For qualifying customers</li><li>Subject to credit approval</li></ul><a class="btn light" href="financing/">Explore financing options {ICON_ARROW}</a></article>
+<article class="deal d-fin">{HOLLY}<span class="stamp">0%<br>APR</span><p class="kick">Upgrade today with</p><h3>Flexible financing</h3><p class="via">Financing through Wisetack</p><ul class="checks"><li>12 months of financing</li><li>For qualifying customers</li><li>Subject to credit approval</li></ul><a class="btn light" href="financing/">Explore financing options {ICON_ARROW}</a></article>
 </div></section>'''
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': NAME,
