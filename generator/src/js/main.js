@@ -19,24 +19,12 @@
     window.addEventListener('resize',function(){if(window.innerWidth>=960&&dr.classList.contains('open'))setMenu(false,false)});
   }
 
-  /* forest loading screen: once per visit, skipped for reduced motion */
+  /* hero video: hold still (poster only) for reduced motion or data saver */
   (function(){
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    try{if(sessionStorage.getItem('tb-ld'))return;sessionStorage.setItem('tb-ld','1')}catch(e){}
-    var sc=document.currentScript,base=sc&&sc.src?sc.src.replace(/js\/main\.js.*$/,''):'assets/';
-    var img=function(n){return 'url('+base+'img/forest-'+n+'.svg)'};
-    var el=document.createElement('div');
-    var lite=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||/Android.*Mobile/.test(navigator.userAgent);
-    el.className='ld'+(lite?' lite':'');el.setAttribute('aria-hidden','true');
-    [1,2,3,4,5].forEach(function(n){el.style.setProperty('--f'+n,img(n))});
-    el.innerHTML='<i class="lyr l1"></i><i class="hz h1"></i><i class="lyr l2"></i><i class="hz h2"></i><i class="lyr l3"></i><i class="hz h3"></i><i class="lyr l4"></i><i class="beam"></i><i class="lyr l5"></i>'+
-      '<div class="brand"><img src="'+base+'img/logo.webp" width="160" height="185" alt=""><p>Tidy Beaver Fencing</p><div class="bar"><i></i></div></div>';
-    document.body.appendChild(el);
-    var t0=Date.now(),done=false;
-    function close(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},800)}
-    function ready(){var wait=Math.max(0,2300-(Date.now()-t0));setTimeout(close,wait)}
-    if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
-    setTimeout(close,4500);
+    var v=$('.hv');if(!v)return;
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var sd=navigator.connection&&navigator.connection.saveData;
+    if(rm||sd){v.pause();v.removeAttribute('autoplay');while(v.firstChild)v.removeChild(v.firstChild);v.load()}
   })();
 
   /* background life: pine parallax, light rays + sawdust, reactive wood grain, scroll fence line.
@@ -66,7 +54,7 @@
     body.appendChild(fl);var track=fl.firstChild;
 
     /* wood grain layers */
-    var secs=$$('.hero,.sec.dark,.deals'),grains=[];
+    var secs=$$('.sec.dark,.deals'),grains=[];
     secs.forEach(function(s){var g=document.createElement('i');g.className='grain';g.setAttribute('aria-hidden','true');s.classList.add('has-grain');s.insertBefore(g,s.firstChild);grains.push([s,g])});
 
     var forest=$('.forest'),layers=forest?$$('.pl',forest):[],speed=[.04,.09,.16];

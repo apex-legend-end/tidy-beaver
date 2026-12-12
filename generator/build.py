@@ -236,7 +236,10 @@ BOW = '<svg class="bow" viewBox="0 0 150 84" aria-hidden="true"><path d="M75 44C
 # ---------- pages ----------
 def home():
     d = 0
-    boards = ''.join(f'<i style="--i:{n}"></i>' for n in range(10))
+    vid = ''
+    if os.path.exists(os.path.join(SRC, 'video', 'hero.mp4')):
+        vid = ('<video class="hv" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">'
+               '<source src="assets/video/hero.webm" type="video/webm"><source src="assets/video/hero.mp4" type="video/mp4"></video>')
     tiles = ''
     for s in SERVICES:
         if s['img']:
@@ -265,13 +268,11 @@ def home():
                f'<script type="application/ld+json">{ld}</script>\n')
     out += header(d)
     out += f'''<section class="hero dark">
+ {vid}
  <div class="wrap">
-  <div>
    <h1>Seattle fences, built straight and left tidy.</h1>
    <p class="lede">A family-owned crew from Redmond and Woodinville. Wood, vinyl, chain link and metal fences and gates, installed and repaired, with the yard cleaned up before we go.</p>
    <div class="btns"><a class="btn" href="estimate/">Free estimate {ICON_ARROW}</a><a class="btn line" href="tel:{PHONE_TEL}">{ICON_PHONE} {PHONE}</a></div>
-  </div>
-  <div class="fence-wrap"><div class="fence" role="img" aria-label="A cedar privacy fence we built along a driveway">{boards}</div></div>
  </div>
  <div class="pk" aria-hidden="true"></div>
 </section>
@@ -600,6 +601,8 @@ def main():
     for n in ('favicon.png', 'apple-touch-icon.png'):
         shutil.copy(os.path.join(SRC, 'img', n), os.path.join(SITE, 'assets', 'img', n))
     shutil.copytree(os.path.join(SRC, 'fonts'), os.path.join(SITE, 'assets', 'fonts'))
+    if os.path.isdir(os.path.join(SRC, 'video')):
+        shutil.copytree(os.path.join(SRC, 'video'), os.path.join(SITE, 'assets', 'video'))
     os.makedirs(os.path.join(SITE, 'assets', 'css'))
     os.makedirs(os.path.join(SITE, 'assets', 'js'))
     shutil.copy(os.path.join(SRC, 'css', 'style.css'), os.path.join(SITE, 'assets', 'css', 'style.css'))
