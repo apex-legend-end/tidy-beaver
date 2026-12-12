@@ -19,6 +19,26 @@
     window.addEventListener('resize',function(){if(window.innerWidth>=960&&dr.classList.contains('open'))setMenu(false,false)});
   }
 
+  /* forest loading screen: once per visit, skipped for reduced motion */
+  (function(){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    try{if(sessionStorage.getItem('tb-ld'))return;sessionStorage.setItem('tb-ld','1')}catch(e){}
+    var sc=document.currentScript,base=sc&&sc.src?sc.src.replace(/js\/main\.js.*$/,''):'assets/';
+    var img=function(n){return 'url('+base+'img/forest-'+n+'.svg)'};
+    var el=document.createElement('div');
+    var lite=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||/Android.*Mobile/.test(navigator.userAgent);
+    el.className='ld'+(lite?' lite':'');el.setAttribute('aria-hidden','true');
+    [1,2,3,4,5].forEach(function(n){el.style.setProperty('--f'+n,img(n))});
+    el.innerHTML='<i class="lyr l1"></i><i class="hz h1"></i><i class="lyr l2"></i><i class="hz h2"></i><i class="lyr l3"></i><i class="hz h3"></i><i class="lyr l4"></i><i class="beam"></i><i class="lyr l5"></i>'+
+      '<div class="brand"><img src="'+base+'img/logo.webp" width="160" height="185" alt=""><p>Tidy Beaver Fencing</p><div class="bar"><i></i></div></div>';
+    document.body.appendChild(el);
+    var t0=Date.now(),done=false;
+    function close(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},800)}
+    function ready(){var wait=Math.max(0,2300-(Date.now()-t0));setTimeout(close,wait)}
+    if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
+    setTimeout(close,4500);
+  })();
+
   /* background life: pine parallax, light rays + sawdust, reactive wood grain, scroll fence line.
      Skipped for people who ask for less motion; lite mode for slow phones. Transforms only, one rAF per scroll/move. */
   (function(){
@@ -31,7 +51,7 @@
     /* light rays + sawdust */
     var fx=document.createElement('div');fx.className='fx'+(lite?' lite':'');fx.setAttribute('aria-hidden','true');
     var h='';
-    [[8,110,13],[32,70,17],[56,130,15],[80,90,19]].forEach(function(r,i){
+    [[62,150,15]].forEach(function(r,i){
       h+='<i class="ray" style="--x:'+r[0]+'%;--w:'+r[1]+'px;--d:'+r[2]+'s;--dl:-'+(i*3)+'s"></i>';
     });
     var n=lite?5:12;

@@ -346,3 +346,24 @@ details div{padding:0 0 20px;max-width:40em}
 .fenceline.fl-open .gate i:first-child{transform:translateX(-34px)}
 .fenceline.fl-open .gate i:last-child{transform:translateX(34px)}
 .fx-on .ftr{padding-bottom:30px}
+
+/* ---------- forest loading screen (first visit of a session) ---------- */
+.ld{position:fixed;inset:0;z-index:200;overflow:hidden;background:linear-gradient(#1c3a35 0%,#2c5648 55%,#4a7a5f 100%);transition:opacity .7s ease;opacity:1}
+.ld.out{opacity:0}
+.ld .lyr{position:absolute;inset:0;background-size:cover;background-position:50% 100%;background-repeat:no-repeat;transform-origin:50% 100%;will-change:transform;animation:ldwalk 3.2s cubic-bezier(.2,.6,.2,1) both;animation-delay:0s}
+.ld .l1{background-image:var(--f1);--k:1.03}.ld .l2{background-image:var(--f2);--k:1.07}.ld .l3{background-image:var(--f3);--k:1.13}.ld .l4{background-image:var(--f4);--k:1.22}.ld .l5{background-image:var(--f5);--k:1.4}
+@keyframes ldwalk{from{transform:scale(1)}to{transform:scale(var(--k))}}
+.ld .hz{position:absolute;inset:0;pointer-events:none}
+.ld .h1{background:linear-gradient(rgba(190,215,200,.22),rgba(190,215,200,.42))}
+.ld .h2{background:linear-gradient(rgba(170,200,180,.12),rgba(170,200,180,.3))}
+.ld .h3{background:linear-gradient(rgba(150,185,160,.06),rgba(150,185,160,.2))}
+.ld .beam{position:absolute;top:-30vh;right:14%;width:clamp(120px,22vw,300px);height:160vh;transform:rotate(24deg);transform-origin:top;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,232,160,.34) 45%,rgba(255,244,205,.5) 55%,transparent);-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 88%);mask-image:linear-gradient(#000 0,#000 30%,transparent 88%);animation:ldbeam 3.2s ease-in-out both}
+@keyframes ldbeam{0%{opacity:0}35%{opacity:1}100%{opacity:.85}}
+.ld .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:14px;text-align:center;color:var(--cream)}
+.ld .brand img{width:clamp(110px,22vw,160px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.ld .brand p{font:700 clamp(24px,4vw,34px)/1 var(--head);letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.ld .bar{width:min(220px,56vw);height:6px;border-radius:3px;background:rgba(251,244,228,.25);overflow:hidden}
+.ld .bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;animation:ldbar 2.4s cubic-bezier(.3,.1,.2,1) both}
+@keyframes ldbar{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+.ld.lite .lyr{animation-duration:2.6s}
+@media(prefers-reduced-motion:reduce){.ld{display:none}}
