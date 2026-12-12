@@ -4,7 +4,7 @@
 @font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(../fonts/SourceSans3-var.woff2) format("woff2")}
 
 :root{
-  --ink:#2b1b12;--cedar:#74281b;--cedar2:#5a1f14;--cream:#fbf4e4;--paper:#fffaf0;
+  --ink:#2b1b12;--cedar:#74281b;--cedar2:#5a1f14;--pine:#1f4533;--pine2:#173628;--pine3:#10261b;--cream:#fbf4e4;--paper:#fffaf0;
   --red:#c62f24;--gold:#e0ac45;--red2:#a52519;--tan:#ecd7ae;--sky:#8fc3de;--line:#2b1b1230;
   --max:1180px;--hdr:68px;
   --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
@@ -69,8 +69,8 @@ a{color:inherit}
 
 /* hero: real forest footage behind centered text */
 .hero{position:relative;overflow:hidden;color:var(--cream);background:#16281f;padding:0;min-height:clamp(540px,86vh,860px);display:flex;flex-direction:column}
-.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.2);animation:hdrift 42s ease-in-out infinite alternate;will-change:transform}
-@keyframes hdrift{0%{transform:scale(1.16) translate3d(-5.5%,.8%,0)}100%{transform:scale(1.3) translate3d(5.5%,-1%,0)}}
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.07);animation:hdrift 80s ease-in-out infinite alternate;will-change:transform}
+@keyframes hdrift{from{transform:scale(1.07) translate3d(-2.8%,0,0)}to{transform:scale(1.07) translate3d(2.8%,0,0)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 55% at 50% 52%,rgba(6,14,10,.42),rgba(6,14,10,0) 100%),linear-gradient(rgba(8,18,13,.5),rgba(8,18,13,.3) 40%,rgba(8,18,13,.62))}
 .hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:56px;padding-bottom:72px}
 .hero h1{margin:0 auto .35em;max-width:14em;text-shadow:0 3px 22px rgba(0,0,0,.55)}
@@ -154,7 +154,7 @@ a{color:inherit}
 /* sections */
 .sec{padding:76px 0}
 .sec.cream{background:var(--cream)}
-.sec.dark{color:var(--cream);background:repeating-linear-gradient(90deg,var(--cedar) 0 78px,var(--cedar2) 78px 80px)}
+.sec.dark{color:var(--cream);background:repeating-linear-gradient(90deg,var(--pine) 0 78px,var(--pine2) 78px 80px)}
 .sec h2{max-width:14em}
 .sec .intro{max-width:36em;font-size:20px}
 .dark .intro{color:#f4e6cb}
@@ -173,10 +173,10 @@ a{color:inherit}
 @media(hover:hover){.tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}}
 /* What we build: each card is a picket */
 .build .tiles{gap:26px;margin-top:38px}
-.build .tile{background:var(--paper);color:var(--ink);border:0;border-radius:0;clip-path:polygon(0 30px,50% 0,100% 30px,100% 100%,0 100%);padding-top:0}
+.build .tile{background:var(--pine);color:var(--cream);border:0;border-radius:0;clip-path:polygon(0 30px,50% 0,100% 30px,100% 100%,0 100%);padding-top:0}
 .build .tile img.p{aspect-ratio:4/3.1;margin-top:0}
-.build .tile .t{border-top:4px solid var(--cedar);padding:18px 20px 22px}
-.build .tile .t::after{content:"See details";display:block;margin-top:12px;font:700 20px/1 var(--head);letter-spacing:.03em;color:var(--red)}
+.build .tile .t{border-top:4px solid var(--gold);padding:18px 20px 22px}
+.build .tile .t::after{content:"See details";display:block;margin-top:12px;font:700 20px/1 var(--head);letter-spacing:.03em;color:var(--gold)}
 .build .tile.red{background:var(--red);color:#fff}
 .build .tile.red img.m{margin:44px 0 0 20px}
 .build .tile.red .t{border-top:0}
@@ -224,7 +224,7 @@ a{color:inherit}
 .cta h2{max-width:10em}
 
 /* page head */
-.ph{position:relative;color:var(--cream);background:radial-gradient(120% 120% at 70% 40%,rgba(0,0,0,0) 40%,rgba(0,0,0,.28) 100%),repeating-linear-gradient(90deg,var(--cedar) 0 78px,var(--cedar2) 78px 80px);padding:46px 0 0}
+.ph{position:relative;color:var(--cream);background:radial-gradient(120% 120% at 70% 40%,rgba(0,0,0,0) 40%,rgba(0,0,0,.28) 100%),repeating-linear-gradient(90deg,var(--pine) 0 78px,var(--pine2) 78px 80px);padding:46px 0 0}
 .ph .wrap{padding-bottom:30px}
 .ph h1{font-size:clamp(44px,6.4vw,80px);margin-bottom:.25em}
 .ph p{font-size:20px;max-width:34em;margin:0;color:#f4e6cb}
@@ -284,8 +284,8 @@ details div{padding:0 0 20px;max-width:40em}
 .est [hidden]{display:none!important}
 
 /* footer */
-.ftr{background:var(--ink);color:var(--cream);padding:56px 0 30px}
-.ftr .pk{--c:var(--ink);margin-top:-82px;margin-bottom:56px}
+.ftr{background:var(--pine3);color:var(--cream);padding:56px 0 30px}
+.ftr .pk{--c:var(--pine3);margin-top:-82px;margin-bottom:56px}
 .ftr .grid{display:grid;gap:34px}
 @media(min-width:760px){.ftr .grid{grid-template-columns:1.2fr 1fr 1fr 1fr}}
 .ftr h3{font-size:24px;color:var(--tan);margin-bottom:10px}
@@ -314,8 +314,7 @@ details div{padding:0 0 20px;max-width:40em}
 .work-grp .gal{margin-top:26px}
 
 /* ---------- background life: forest, light, grain, fence line ---------- */
-.forest{position:relative;border-bottom:6px solid var(--cedar2);height:clamp(190px,30vw,300px);overflow:hidden;background:linear-gradient(#fbf4e4 0%,#fbe6bf 55%,#f1c68a 100%)}
-.forest .sun{position:absolute;right:14%;bottom:34%;width:clamp(110px,16vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 36%,rgba(255,228,150,.6) 54%,rgba(255,228,150,0) 72%)}
+.forest{position:relative;border-bottom:6px solid var(--pine2);height:clamp(190px,30vw,300px);overflow:hidden;background:linear-gradient(#d28a42 0%,#e9b062 38%,#f6d9a0 100%)}
 .pl{position:absolute;left:-30%;width:160%;bottom:-1px;background-repeat:repeat-x;background-position:0 100%;background-size:auto 100%}
 .pl.l1{height:70%;background-image:url(../img/pines-far.svg)}
 .pl.l2{height:84%;background-image:url(../img/pines-mid.svg)}
@@ -340,29 +339,28 @@ details div{padding:0 0 20px;max-width:40em}
 .fenceline.fl-open .gate i:last-child{transform:translateX(34px)}
 .fx-on .ftr{padding-bottom:30px}
 
-/* sun from the upper left: core, glow, three layers of rays at 45 degrees, lens flares, mist and drifting dust */
-.sunfx{position:absolute;inset:-44px;z-index:1;pointer-events:none;overflow:hidden;will-change:transform;transition:transform .5s ease-out}
-.sunfx .glow{position:absolute;left:-14%;top:-26%;width:80%;height:105%;background:radial-gradient(closest-side,rgba(255,242,196,.8),rgba(255,226,150,.34) 42%,rgba(255,226,150,0) 100%);animation:gbreath 7s ease-in-out infinite alternate}
-.sunfx .core{position:absolute;left:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,#fffbe6,rgba(255,244,200,.85) 35%,rgba(255,232,160,0) 100%);animation:gbreath 5s ease-in-out infinite alternate}
-@keyframes gbreath{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.07)}}
-.sunfx .rays{position:absolute;left:0;top:0;width:125%;height:125%;transform-origin:0 0;-webkit-mask-image:radial-gradient(ellipse 85% 85% at 0 0,#000 0,rgba(0,0,0,.7) 50%,transparent 92%);mask-image:radial-gradient(ellipse 85% 85% at 0 0,#000 0,rgba(0,0,0,.7) 50%,transparent 92%);will-change:transform,opacity}
-.sunfx .r1{background:conic-gradient(from 0deg at 0% 0%,transparent 0deg,rgba(255,238,176,0) 98.5deg,rgba(255,240,185,0.45) 103.9deg,rgba(255,238,176,0) 109.3deg,rgba(255,238,176,0) 105.2deg,rgba(255,240,185,0.26) 112.5deg,rgba(255,238,176,0) 119.9deg,rgba(255,238,176,0) 111.6deg,rgba(255,240,185,0.51) 113.1deg,rgba(255,238,176,0) 114.7deg,rgba(255,238,176,0) 113.1deg,rgba(255,240,185,0.43) 115.8deg,rgba(255,238,176,0) 118.6deg,rgba(255,238,176,0) 112.4deg,rgba(255,240,185,0.41) 120.4deg,rgba(255,238,176,0) 128.5deg,rgba(255,238,176,0) 127.0deg,rgba(255,240,185,0.53) 128.5deg,rgba(255,238,176,0) 130.0deg,rgba(255,238,176,0) 128.8deg,rgba(255,240,185,0.52) 131.4deg,rgba(255,238,176,0) 134.0deg,rgba(255,238,176,0) 130.6deg,rgba(255,240,185,0.44) 132.5deg,rgba(255,238,176,0) 134.3deg,rgba(255,238,176,0) 128.8deg,rgba(255,240,185,0.36) 133.0deg,rgba(255,238,176,0) 137.1deg,rgba(255,238,176,0) 134.7deg,rgba(255,240,185,0.36) 136.4deg,rgba(255,238,176,0) 138.1deg,rgba(255,238,176,0) 137.1deg,rgba(255,240,185,0.28) 139.9deg,rgba(255,238,176,0) 142.7deg,rgba(255,238,176,0) 139.3deg,rgba(255,240,185,0.23) 142.8deg,rgba(255,238,176,0) 146.2deg,rgba(255,238,176,0) 136.1deg,rgba(255,240,185,0.41) 143.1deg,rgba(255,238,176,0) 150.1deg,rgba(255,238,176,0) 136.9deg,rgba(255,240,185,0.26) 144.8deg,rgba(255,238,176,0) 152.8deg,rgba(255,238,176,0) 150.9deg,rgba(255,240,185,0.57) 154.5deg,rgba(255,238,176,0) 158.2deg,rgba(255,238,176,0) 155.6deg,rgba(255,240,185,0.28) 159.5deg,rgba(255,238,176,0) 163.4deg,rgba(255,238,176,0) 157.2deg,rgba(255,240,185,0.44) 164.2deg,rgba(255,238,176,0) 171.2deg,rgba(255,238,176,0) 159.6deg,rgba(255,240,185,0.39) 165.5deg,rgba(255,238,176,0) 171.3deg,rgba(255,238,176,0) 159.1deg,rgba(255,240,185,0.30) 166.8deg,rgba(255,238,176,0) 174.6deg,transparent 360deg);animation:rsway1 17s ease-in-out infinite alternate,rpulse1 7s ease-in-out infinite alternate}
-.sunfx .r2{background:conic-gradient(from 0deg at 0% 0%,transparent 0deg,rgba(255,238,176,0) 93.3deg,rgba(255,240,185,0.19) 99.1deg,rgba(255,238,176,0) 104.9deg,rgba(255,238,176,0) 92.7deg,rgba(255,240,185,0.35) 101.1deg,rgba(255,238,176,0) 109.5deg,rgba(255,238,176,0) 97.3deg,rgba(255,240,185,0.30) 104.7deg,rgba(255,238,176,0) 112.1deg,rgba(255,238,176,0) 106.0deg,rgba(255,240,185,0.29) 111.7deg,rgba(255,238,176,0) 117.3deg,rgba(255,238,176,0) 108.0deg,rgba(255,240,185,0.19) 112.1deg,rgba(255,238,176,0) 116.2deg,rgba(255,238,176,0) 125.5deg,rgba(255,240,185,0.35) 131.5deg,rgba(255,238,176,0) 137.4deg,rgba(255,238,176,0) 127.1deg,rgba(255,240,185,0.33) 132.3deg,rgba(255,238,176,0) 137.6deg,rgba(255,238,176,0) 126.8deg,rgba(255,240,185,0.29) 132.5deg,rgba(255,238,176,0) 138.1deg,rgba(255,238,176,0) 140.1deg,rgba(255,240,185,0.21) 146.4deg,rgba(255,238,176,0) 152.7deg,rgba(255,238,176,0) 153.4deg,rgba(255,240,185,0.23) 156.7deg,rgba(255,238,176,0) 159.9deg,transparent 360deg);animation:rsway2 23s ease-in-out infinite alternate,rpulse2 11s ease-in-out infinite alternate}
-@keyframes rsway1{from{transform:rotate(-3deg)}to{transform:rotate(3.4deg)}}
-@keyframes rsway2{from{transform:rotate(3.6deg)}to{transform:rotate(-2.8deg)}}
-@keyframes rsway3{from{transform:rotate(-1.6deg)}to{transform:rotate(2deg)}}
-@keyframes rpulse1{from{opacity:.5}to{opacity:1}}
-@keyframes rpulse2{from{opacity:1}to{opacity:.4}}
-.sunfx .fl{position:absolute;left:calc(var(--t)*1vmax);top:calc(var(--t)*1vmax);width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,var(--a)),rgba(255,236,170,0));animation:flfloat 9s ease-in-out infinite alternate}
-.sunfx .fl.ring{background:none;border:2px solid rgba(255,236,170,calc(var(--a)*1.6));animation-duration:12s}
-@keyframes flfloat{from{transform:translate3d(-8px,-8px,0);opacity:.6}to{transform:translate3d(14px,14px,0);opacity:1}}
+/* sun from the upper left: core, glow, two layers of rays at 45 degrees that crossfade (no rotating, so edges stay crisp), flares, mist, dust */
+.sunfx{position:absolute;inset:-44px;z-index:1;pointer-events:none;overflow:hidden}
+.sunfx .glow{position:absolute;left:-14%;top:-26%;width:80%;height:105%;background:radial-gradient(closest-side,rgba(255,242,196,.8),rgba(255,226,150,.34) 42%,rgba(255,226,150,0) 100%);animation:gbreath 8s ease-in-out infinite alternate;will-change:opacity}
+.sunfx .core{position:absolute;left:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,#fffbe6,rgba(255,244,200,.85) 35%,rgba(255,232,160,0) 100%);animation:gbreath 6s ease-in-out infinite alternate;will-change:opacity}
+@keyframes gbreath{from{opacity:.72}to{opacity:1}}
+.sunfx .rays{position:absolute;left:0;top:0;width:110%;height:110%;-webkit-mask-image:radial-gradient(ellipse 85% 85% at 0 0,#000 0,rgba(0,0,0,.7) 50%,transparent 92%);mask-image:radial-gradient(ellipse 85% 85% at 0 0,#000 0,rgba(0,0,0,.7) 50%,transparent 92%);will-change:opacity}
+.sunfx .r1{background:conic-gradient(from 0deg at 0% 0%,transparent 0deg,rgba(255,238,176,0) 98.5deg,rgba(255,240,185,0.45) 103.9deg,rgba(255,238,176,0) 109.3deg,rgba(255,238,176,0) 105.2deg,rgba(255,240,185,0.26) 112.5deg,rgba(255,238,176,0) 119.9deg,rgba(255,238,176,0) 111.6deg,rgba(255,240,185,0.51) 113.1deg,rgba(255,238,176,0) 114.7deg,rgba(255,238,176,0) 113.1deg,rgba(255,240,185,0.43) 115.8deg,rgba(255,238,176,0) 118.6deg,rgba(255,238,176,0) 112.4deg,rgba(255,240,185,0.41) 120.4deg,rgba(255,238,176,0) 128.5deg,rgba(255,238,176,0) 127.0deg,rgba(255,240,185,0.53) 128.5deg,rgba(255,238,176,0) 130.0deg,rgba(255,238,176,0) 128.8deg,rgba(255,240,185,0.52) 131.4deg,rgba(255,238,176,0) 134.0deg,rgba(255,238,176,0) 130.6deg,rgba(255,240,185,0.44) 132.5deg,rgba(255,238,176,0) 134.3deg,rgba(255,238,176,0) 128.8deg,rgba(255,240,185,0.36) 133.0deg,rgba(255,238,176,0) 137.1deg,rgba(255,238,176,0) 134.7deg,rgba(255,240,185,0.36) 136.4deg,rgba(255,238,176,0) 138.1deg,rgba(255,238,176,0) 137.1deg,rgba(255,240,185,0.28) 139.9deg,rgba(255,238,176,0) 142.7deg,rgba(255,238,176,0) 139.3deg,rgba(255,240,185,0.23) 142.8deg,rgba(255,238,176,0) 146.2deg,rgba(255,238,176,0) 136.1deg,rgba(255,240,185,0.41) 143.1deg,rgba(255,238,176,0) 150.1deg,rgba(255,238,176,0) 136.9deg,rgba(255,240,185,0.26) 144.8deg,rgba(255,238,176,0) 152.8deg,rgba(255,238,176,0) 150.9deg,rgba(255,240,185,0.57) 154.5deg,rgba(255,238,176,0) 158.2deg,rgba(255,238,176,0) 155.6deg,rgba(255,240,185,0.28) 159.5deg,rgba(255,238,176,0) 163.4deg,rgba(255,238,176,0) 157.2deg,rgba(255,240,185,0.44) 164.2deg,rgba(255,238,176,0) 171.2deg,rgba(255,238,176,0) 159.6deg,rgba(255,240,185,0.39) 165.5deg,rgba(255,238,176,0) 171.3deg,rgba(255,238,176,0) 159.1deg,rgba(255,240,185,0.30) 166.8deg,rgba(255,238,176,0) 174.6deg,transparent 360deg);animation:rfadeA 9s ease-in-out infinite alternate}
+.sunfx .r2{background:conic-gradient(from 0deg at 0% 0%,transparent 0deg,rgba(255,238,176,0) 97.9deg,rgba(255,240,185,0.28) 100.9deg,rgba(255,238,176,0) 103.8deg,rgba(255,238,176,0) 111.2deg,rgba(255,240,185,0.32) 114.7deg,rgba(255,238,176,0) 118.2deg,rgba(255,238,176,0) 110.0deg,rgba(255,240,185,0.23) 116.2deg,rgba(255,238,176,0) 122.5deg,rgba(255,238,176,0) 118.9deg,rgba(255,240,185,0.39) 123.1deg,rgba(255,238,176,0) 127.4deg,rgba(255,238,176,0) 121.5deg,rgba(255,240,185,0.37) 124.9deg,rgba(255,238,176,0) 128.3deg,rgba(255,238,176,0) 132.8deg,rgba(255,240,185,0.28) 137.5deg,rgba(255,238,176,0) 142.2deg,rgba(255,238,176,0) 131.1deg,rgba(255,240,185,0.37) 138.3deg,rgba(255,238,176,0) 145.6deg,rgba(255,238,176,0) 144.8deg,rgba(255,240,185,0.22) 147.9deg,rgba(255,238,176,0) 151.0deg,rgba(255,238,176,0) 146.1deg,rgba(255,240,185,0.23) 151.8deg,rgba(255,238,176,0) 157.6deg,rgba(255,238,176,0) 161.4deg,rgba(255,240,185,0.24) 165.8deg,rgba(255,238,176,0) 170.2deg,rgba(255,238,176,0) 166.9deg,rgba(255,240,185,0.20) 169.7deg,rgba(255,238,176,0) 172.6deg,transparent 360deg);animation:rfadeB 9s ease-in-out infinite alternate}
+@keyframes rfadeA{from{opacity:1}to{opacity:.15}}
+@keyframes rfadeB{from{opacity:.15}to{opacity:1}}
+.sunfx .fl{position:absolute;left:calc(var(--t)*1vmax);top:calc(var(--t)*1vmax);width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,var(--a)),rgba(255,236,170,0));animation:flfade 10s ease-in-out infinite alternate;will-change:opacity}
+.sunfx .fl.ring{background:none;border:2px solid rgba(255,236,170,calc(var(--a)*1.6));animation-duration:13s}
+@keyframes flfade{from{opacity:.4}to{opacity:1}}
 .mistfx{position:absolute;left:0;right:0;bottom:0;height:55%;z-index:1;pointer-events:none;overflow:hidden}
 .mist{position:absolute;bottom:-8%;left:0;width:200%;height:100%;will-change:transform;background:radial-gradient(40% 55% at 15% 70%,rgba(214,230,214,.2),transparent 70%),radial-gradient(35% 50% at 45% 60%,rgba(214,230,214,.16),transparent 70%),radial-gradient(42% 58% at 78% 72%,rgba(214,230,214,.2),transparent 70%)}
-.m1{animation:mistA 70s linear infinite alternate}
-.m2{opacity:.7;background-position:30% 0;animation:mistA 105s linear infinite alternate-reverse}
-@keyframes mistA{from{transform:translate3d(-45%,0,0)}to{transform:translate3d(0,0,0)}}
+.m1{animation:mistA 120s linear infinite alternate}
+.m2{display:none}
 .motefx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.mote{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,242,200,.95);box-shadow:0 0 6px 1px rgba(255,236,170,.65);opacity:0;animation:mdrift var(--d) linear var(--dl) infinite,mtw var(--tw) ease-in-out infinite alternate;will-change:transform,opacity}
+.mote{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,rgba(255,246,214,1),rgba(255,236,170,.55) 60%,rgba(255,236,170,0));opacity:0;animation:mdrift var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+@keyframes mistA{from{transform:translate3d(-45%,0,0)}to{transform:translate3d(0,0,0)}}
 @keyframes mdrift{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}85%{opacity:.7}100%{transform:translate3d(300px,300px,0);opacity:0}}
-@keyframes mtw{from{filter:brightness(.7)}to{filter:brightness(1.5)}}
+/* forest band: same sun, same corner, same rays */
+.forest .sunfx{z-index:0}
+.forest .sunfx .rays{width:130%;height:230%}
 @media(prefers-reduced-motion:reduce){.hero .hv{animation:none;transform:scale(1.08)}.sunfx,.sunfx *,.mist,.mote{animation:none!important}.mote{display:none}.sunfx .rays{opacity:.8}}
