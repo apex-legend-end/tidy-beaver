@@ -239,11 +239,17 @@ def home():
             tiles += f'''<a class="tile" href="services/{s['slug']}/"><img class="p" src="assets/img/{s['img']}" alt="{h(s['alt'])}" width="800" height="600" loading="lazy"><span class="t"><h3>{s['name']}</h3><p>{s['short']}</p></span></a>'''
         else:
             tiles += f'''<a class="tile red" href="services/{s['slug']}/"><img class="m" src="assets/img/mascot.webp" width="249" height="300" alt="" loading="lazy"><span class="t"><h3>{s['name']}</h3><p>{s['short']}</p></span></a>'''
-    offer = ''
+    mid = ''
     if OFFER:
+        num = OFFER['big'].split()[0]
         end = f' data-end="{OFFER["end"]}"' if OFFER.get('end') else ''
-        endt = f'<em>{OFFER["end_text"]}</em>' if OFFER.get('end_text') else ''
-        offer = f'''<section class="offer"{end} aria-label="Current offer"><div class="wrap"><div class="pct"><b>{OFFER['big']}</b><small>{OFFER['label']}</small></div><div class="otx"><p>{OFFER['text']}</p>{endt}</div><a class="btn" href="estimate/">Ask about it {ICON_ARROW}</a></div></section>'''
+        endt = f'<p class="ends"><strong>{OFFER["end_text"]}</strong><span data-left></span></p>' if OFFER.get('end_text') else ''
+        mid = f'''<article class="deal d-off"{end}><p class="ribbon">{OFFER['label']}</p><div class="big"><b>{num}</b><span>off</span></div><p class="body">{OFFER['text']}</p>{endt}<a class="btn gold" href="estimate/">Get {num} off {ICON_ARROW}</a></article>'''
+    offer = f'''<section class="deals" aria-label="Estimate, offer and financing"><div class="wrap grid{'' if OFFER else ' no-offer'}">
+<article class="deal d-est"><span class="stamp">5 quick<br>steps</span><p class="kick">Plan your project online</p><h3>Free fence estimate</h3><ul class="trio"><li>Need</li><li>Material</li><li>Length</li></ul><p class="body">Answer a few quick questions and we will follow up with your free estimate.</p><a class="btn" href="estimate/">Start my estimate {ICON_ARROW}</a></article>
+{mid}
+<article class="deal d-fin"><span class="stamp">0%<br>APR</span><p class="kick">Upgrade today with</p><h3>Flexible financing</h3><p class="via">Financing through Wisetack</p><ul class="checks"><li>12 months of financing</li><li>For qualifying customers</li><li>Subject to credit approval</li></ul><a class="btn light" href="financing/">Explore financing options {ICON_ARROW}</a></article>
+</div></section>'''
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': NAME,
         'telephone': PHONE_TEL, 'email': EMAIL, 'url': 'https://tidybeaverfencing.com/',

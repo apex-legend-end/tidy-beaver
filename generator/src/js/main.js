@@ -19,11 +19,14 @@
     window.addEventListener('resize',function(){if(window.innerWidth>=960&&dr.classList.contains('open'))setMenu(false,false)});
   }
 
-  /* offer strip: hides itself after its end date (set in build.py) */
-  var off=$('.offer[data-end]');
+  /* 15% offer card: shows days left, hides itself after its end date (set in build.py) */
+  var off=$('[data-end]');
   if(off){
     var end=Date.parse(off.getAttribute('data-end')+'T23:59:59');
-    if(!isNaN(end)&&Date.now()>end)off.hidden=true;
+    if(!isNaN(end)){
+      if(Date.now()>end){off.hidden=true;if(off.parentNode)off.parentNode.classList.add('no-offer')}
+      else{var n=Math.ceil((end-Date.now())/864e5),l=$('[data-left]',off);if(l)l.textContent=n+(n===1?' day left':' days left')}
+    }
   }
 
   /* estimate request */
