@@ -23,15 +23,27 @@
   (function(){
     var v=$('.hv');if(!v)return;
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var sd=navigator.connection&&navigator.connection.saveData;
-    if(rm||sd){v.pause();v.removeAttribute('autoplay');while(v.firstChild)v.removeChild(v.firstChild);v.load()}
+    if(rm){v.pause();v.removeAttribute('autoplay');while(v.firstChild)v.removeChild(v.firstChild);v.load()}
+  })();
+
+  /* hero: sun and rays lean with the mouse or the tilt of the phone */
+  (function(){
+    var sf=$('.sunfx');if(!sf)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var q=false,x=0,y=0;
+    function go(){q=false;sf.style.transform='translate3d('+(x*-26).toFixed(1)+'px,'+(y*-18).toFixed(1)+'px,0)'}
+    function req(){if(!q){q=true;requestAnimationFrame(go)}}
+    window.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;req()},{passive:true});
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){
+      window.addEventListener('deviceorientation',function(e){if(e.gamma==null)return;x=Math.max(-1,Math.min(1,e.gamma/25));y=Math.max(-1,Math.min(1,(e.beta-45)/25));req()},{passive:true});
+    }
   })();
 
   /* background life: pine parallax, light rays + sawdust, reactive wood grain, scroll fence line.
      Skipped for people who ask for less motion; lite mode for slow phones. Transforms only, one rAF per scroll/move. */
   (function(){
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var lite=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||/Android.*Mobile/.test(navigator.userAgent);
+    var lite=false;
     var body=document.body,W=window,H=document.documentElement;
     var rnd=function(a,b){return a+Math.random()*(b-a)};
     body.classList.add('fx-on');
@@ -39,10 +51,10 @@
     /* light rays + sawdust */
     var fx=document.createElement('div');fx.className='fx'+(lite?' lite':'');fx.setAttribute('aria-hidden','true');
     var h='';
-    [[62,150,15]].forEach(function(r,i){
+    [].forEach(function(r,i){
       h+='<i class="ray" style="--x:'+r[0]+'%;--w:'+r[1]+'px;--d:'+r[2]+'s;--dl:-'+(i*3)+'s"></i>';
     });
-    var n=lite?5:12;
+    var n=30;
     for(var i=0;i<n;i++){
       h+='<i class="sd" style="--x:'+rnd(2,98).toFixed(1)+'%;--s:'+rnd(2,4.2).toFixed(1)+'px;--sw:'+rnd(-70,70).toFixed(0)+'px;--d:'+rnd(15,28).toFixed(1)+'s;--dl:-'+rnd(0,26).toFixed(1)+'s"></i>';
     }
